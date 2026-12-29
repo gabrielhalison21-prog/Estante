@@ -35,7 +35,8 @@ nav button{background:none;color:var(--mu);font-weight:600}nav [aria-current]{co
 nav #add{background:var(--a);color:#000}
 body[data-tab="1"] #lib,body[data-tab="1"] #grid,body[data-tab="2"] #hero,body[data-tab="2"] #novas{display:none}
 #novas{margin-top:16px}
-#q{width:100%;padding:12px 16px;margin-bottom:14px;border:0;border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
+#q2{margin-top:16px}body[data-tab="2"] #q2{display:none}
+#q,#q2{width:100%;padding:12px 16px;margin-bottom:14px;border:0;border-radius:12px;background:var(--card);color:var(--tx);font:inherit}
 button{-webkit-tap-highlight-color:transparent;user-select:none;transition:transform .1s}button:active{transform:scale(.96)}
 body{overscroll-behavior:none}
 #reader.limpo .top,#reader.limpo .foot{opacity:0;pointer-events:none}.top,.foot{transition:opacity .2s}
@@ -57,6 +58,7 @@ dialog input{width:100%;margin:12px 0;padding:12px;border-radius:12px;border:1px
 <body data-tab="1">
 <main>
 <section id="hero"></section>
+<input id="q2" type="search" placeholder="Buscar HQ" aria-label="Buscar HQ no Início">
 <div id="lib"><h2>Biblioteca</h2><input id="q" type="search" placeholder="Buscar HQ" aria-label="Buscar HQ"></div>
 <p id="msg" style="color:var(--mu)">Carregando…</p>
 <div id="novas"></div>
@@ -123,6 +125,7 @@ async function draw(){
   }else h.append(el('h1','Adicione uma HQ'));
   for(const c of list){nv.append(cartao(c,true));if(c.lib)g.append(cartao(c))}
   if(!g.children.length)g.append(el('p','Nada aqui ainda.'));
+  $('#q2').dispatchEvent(new Event('input'));
 }
 // Página dupla fica inteira, deitada; formato diferente ganha borda preta em vez de esticar
 async function padronizar(blobs,out){
@@ -265,6 +268,7 @@ $('#back').onclick=()=>history.state?history.back():sair();
 addEventListener('popstate',sair);
 function aba(t){document.body.dataset.tab=t;for(const i of [1,2])$('#t'+i).toggleAttribute('aria-current',i===t);$('#t'+t).setAttribute('aria-current','page');scrollTo(0,0)}
 $('#t1').onclick=()=>aba(1);$('#t2').onclick=()=>aba(2);
+$('#q2').oninput=e=>{const v=e.target.value.toLowerCase();for(const d of $('#novas').children)d.hidden=!d.textContent.toLowerCase().includes(v);$('#hero').hidden=!!v};
 $('#q').oninput=e=>{const v=e.target.value.toLowerCase();for(const d of $('#grid').children)d.hidden=!d.textContent.toLowerCase().includes(v)};
 $('#seek').oninput=e=>{if(!anim&&pages.length)ir(e.target.value-1)};
 const alt=e=>{const r=cv.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};
